@@ -1,18 +1,27 @@
-# NovaGram dashboard UI prototype
+# NovaGram dashboard UI
 
-File: `submodules/TelegramUI/Sources/NovaGram/NovaGramDashboardViewController.swift`
+Files:
+- `submodules/TelegramUI/Sources/NovaGram/NovaGramDashboardViewController.swift`
+- `submodules/TelegramUI/Sources/NovaGram/NovaGramTabController.swift`
 
-The Bazel `TelegramUI` target includes `Sources/**/*.swift`, so this source is picked up by the existing source glob without a separate BUILD entry.
+The Bazel `TelegramUI` target includes `Sources/**/*.swift`, so both sources are included by the existing source glob.
 
-## Prototype contents
+## Dashboard
 
 - Native UIKit screen with dark/light system appearance.
 - Scrollable dashboard and cards for NovaOSINT, security, group/channel analysis, statistics and privacy.
 - Explicit notice that no chats are analyzed automatically.
 - Feature status labels distinguish prototype/coming-soon modules.
 
-## Integration status
+## Tab integration
 
-This is a reusable view-controller prototype only. It is not yet inserted into the Telegram tab bar or presented by the application launch flow. The root tab controller currently creates its own fixed controller list in `TelegramRootController.addRootControllers`; integration requires a deliberate tab/navigation design and a compatible Display `ViewController` wrapper. Do not claim that this screen is visible in an installed app until that integration and a macOS/iOS build have been verified.
+- `NovaGramTabController` adapts the UIKit dashboard to Telegram's Display `ViewController` tab architecture.
+- `TelegramRootController.addRootControllers` adds NovaGram after Chats.
+- `TelegramRootController.updateRootControllers` preserves the NovaGram tab when the optional Calls/News tabs are toggled.
+- The existing Chats tab remains the initial selection; settings restoration continues to select Settings.
 
-No Telegram messages, account state, network calls, or personal data are accessed by this screen.
+## Current limitations
+
+This is a navigation-integrated UI prototype, not a completed feature suite. NovaOSINT, group/channel analysis, statistics and privacy cards are informational placeholders. The message risk analyzer remains a separate local Foundation module and is not yet connected to this screen or to Telegram message retrieval.
+
+No chat is inspected automatically. A future integration must require explicit source selection and explain the data being processed. No Xcode/iOS simulator build has yet been verified, so runtime rendering and tab behavior still require a macOS build and device/simulator test.
