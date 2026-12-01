@@ -68,3 +68,10 @@ This is source-level integration only. No macOS/Xcode build or simulator/device 
 - Updated `docs/NOVAGRAM_UI.md` with scope and limitations.
 
 The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's existing validation workflow only covers the configuration validator and Foundation analyzer smoke tests; it does not compile the UIKit dashboard or root navigation changes.
+
+
+## Data protection baseline
+
+- Added `docs/NOVAGRAM_DATA_PROTECTION.md` defining data classes, default non-retention, Keychain requirements, explicit consent boundaries, threat model and verification gates.
+- This is a design baseline only. No encrypted persistent storage or credential vault is implemented yet.
+- The Security Center continues to process pasted text in memory and does not persist it.
