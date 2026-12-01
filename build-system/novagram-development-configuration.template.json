@@ -1,0 +1,13 @@
+{
+  "bundle_id": "com.example.novagram",
+  "api_id": "REPLACE_WITH_YOUR_OWN_TELEGRAM_API_ID",
+  "api_hash": "REPLACE_WITH_YOUR_OWN_TELEGRAM_API_HASH",
+  "team_id": "REPLACE_WITH_YOUR_APPLE_TEAM_ID",
+  "is_internal_build": "true",
+  "is_appstore_build": "false",
+  "appstore_id": "0",
+  "app_specific_url_scheme": "novagram",
+  "premium_iap_product_id": "",
+  "enable_siri": false,
+  "enable_icloud": false
+}
