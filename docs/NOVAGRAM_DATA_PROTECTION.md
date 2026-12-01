@@ -1,6 +1,6 @@
 # NovaGram data protection design
 
-Status: design baseline; implementation not yet enabled.
+Status: partial implementation. A Keychain-backed generic-password store exists; production readiness and device-level behavior are not yet verified.
 
 ## Goals
 
@@ -23,7 +23,7 @@ Status: design baseline; implementation not yet enabled.
 
 ## Keychain requirements
 
-Any future credential store must:
+The current `NovaGramKeychainStore` implements the baseline below; remaining verification is tracked separately.
 - Use a dedicated NovaGram service namespace and versioned account keys.
 - Use an appropriate kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly or stricter accessibility class based on the feature's background needs; never sync secrets through iCloud by default.
 - Avoid logging values, query dictionaries, tokens, or serialized secret payloads.
@@ -45,14 +45,22 @@ The final accessibility class must be selected per credential after reviewing ba
 
 Protect against accidental disclosure through app logs, crash reports, analytics, backups, shared preferences, and unintended network transmission. This design does not claim protection against a compromised operating system, a jailbroken device, a malicious keyboard, screenshots, or a person with an unlocked device.
 
+## Current implementation
+
+- `NovaGramKeychainStore.swift` stores `Data` as Keychain generic-password items under a NovaGram-specific service namespace.
+- It supports set/update, read, and delete; missing items and Keychain OSStatus failures are surfaced as typed errors.
+- Items use a device-only accessibility class by default and are not configured for iCloud synchronization.
+- There is deliberately no UserDefaults or plaintext-file fallback.
+- A macOS CI job compiles this source with warnings treated as errors. This is compile validation only, not a Keychain runtime or iOS simulator test.
+
 ## Verification gates
 
 Before calling storage encrypted or production-ready:
-1. Implement Keychain-backed credential storage with no plaintext fallback.
-2. Add tests for create/read/update/delete, missing items, malformed payloads, and OSStatus failures.
-3. Inspect logs and crash-report paths for secret leakage.
-4. Verify backup and device-migration behavior on supported iOS versions.
-5. Run iOS simulator/device tests on the supported Xcode toolchain.
-6. Document data inventory, retention, export, and deletion behavior in the UI.
+1. Add automated runtime tests for create/read/update/delete, missing items, malformed payloads, and OSStatus failures.
+2. Inspect logs and crash-report paths for secret leakage.
+3. Verify backup and device-migration behavior on supported iOS versions.
+4. Run iOS simulator/device tests on the supported Xcode toolchain.
+5. Document data inventory, retention, export, and deletion behavior in the UI.
+
 
 Until those gates pass, NovaGram must state that encrypted persistent storage is planned, not implemented.
