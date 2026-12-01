@@ -48,7 +48,7 @@ Protect against accidental disclosure through app logs, crash reports, analytics
 ## Current implementation
 
 - `NovaGramKeychainStore.swift` stores `Data` as Keychain generic-password items under a NovaGram-specific service namespace.
-- It supports set/update, read, and delete; missing items and Keychain OSStatus failures are surfaced as typed errors.
+- It supports set/update, read, per-key delete, and a service-scoped delete-all reset; missing items and Keychain OSStatus failures are surfaced as typed errors.
 - Items use a device-only accessibility class by default and are not configured for iCloud synchronization.
 - There is deliberately no UserDefaults or plaintext-file fallback.
 - A macOS CI job compiles this source with warnings treated as errors. This is compile validation only, not a Keychain runtime or iOS simulator test.
