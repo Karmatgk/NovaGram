@@ -1,4 +1,4 @@
-name: NovaGram configuration validation
+name: NovaGram validation
 
 on:
   push:
@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 jobs:
-  validate-config:
-    name: Validate NovaGram development template
+  validate-config-and-analyzer:
+    name: Validate configuration and local analyzer
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -22,3 +22,14 @@ jobs:
 
       - name: Validate configuration template
         run: python3 ci/validate_novagram_config.py
+
+      - name: Install Swift toolchain
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.2.1"
+
+      - name: Compile analyzer with warnings as errors
+        run: swiftc -warnings-as-errors submodules/TelegramUI/Sources/NovaGram/NovaGramMessageRiskAnalyzer.swift ci/NovaGramAnalyzerSmokeTests.swift -o /tmp/novagram-analyzer-tests
+
+      - name: Run analyzer smoke tests
+        run: /tmp/novagram-analyzer-tests
