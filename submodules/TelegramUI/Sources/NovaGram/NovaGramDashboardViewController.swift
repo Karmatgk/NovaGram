@@ -3,8 +3,8 @@ import UIKit
 /// First NovaGram dashboard prototype.
 ///
 /// This screen is intentionally self-contained and does not read Telegram data.
-/// Feature cards are navigation placeholders until their modules are implemented
-/// and explicitly connected to user-selected data sources.
+/// The Security Center is interactive; other feature cards remain informational placeholders.
+/// No Telegram data is read unless a future module explicitly adds a user-controlled source.
 public final class NovaGramDashboardViewController: UIViewController {
     private let scrollView = UIScrollView()
     private let contentStack = UIStackView()
