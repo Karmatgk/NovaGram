@@ -68,6 +68,36 @@ struct NovaGramAnalyzerSmokeTests {
             preconditionFailure("Unexpected OSINT validation error: \\(error)")
         }
 
+        let evidence = try! NovaGramOSINTEvidence(
+            title: "Public profile result",
+            sourceURL: URL(string: "https://example.test/profile/sample_user")!,
+            checkedAt: Date(timeIntervalSince1970: 1_700_000_000),
+            confidence: .medium,
+            note: "Username match only; identity not verified."
+        )
+        precondition(evidence.title == "Public profile result")
+        precondition(evidence.confidence == .medium)
+        precondition(evidence.checkedAt == Date(timeIntervalSince1970: 1_700_000_000))
+        precondition(evidence.note.contains("identity not verified"))
+
+        do {
+            _ = try NovaGramOSINTEvidence(title: " ", sourceURL: URL(string: "https://example.test")!)
+            preconditionFailure("Empty evidence title must be rejected")
+        } catch NovaGramOSINTEvidence.ValidationError.emptyTitle {
+            // Expected validation result.
+        } catch {
+            preconditionFailure("Unexpected evidence validation error: \\(error)")
+        }
+
+        do {
+            _ = try NovaGramOSINTEvidence(title: "Unsafe URL", sourceURL: URL(string: "javascript:alert(1)")!)
+            preconditionFailure("Non-web evidence URL must be rejected")
+        } catch NovaGramOSINTEvidence.ValidationError.invalidSourceURL {
+            // Expected validation result.
+        } catch {
+            preconditionFailure("Unexpected evidence URL error: \\(error)")
+        }
+
         print("NovaGram analyzer and OSINT query smoke tests: PASS")
     }
 }
