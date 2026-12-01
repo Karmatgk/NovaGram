@@ -75,7 +75,7 @@ public final class NovaGramPrivacyViewController: UIViewController {
         resetButton.titleLabel?.font = .preferredFont(forTextStyle: .headline)
         resetButton.backgroundColor = .secondarySystemGroupedBackground
         resetButton.layer.cornerRadius = 12
-        resetButton.contentEdgeInsets = UIEdgeInsets(top: 14, left: 16, bottom: 14, right: 16)
+        resetButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 50).isActive = true
         resetButton.addTarget(self, action: #selector(self.confirmReset), for: .touchUpInside)
         self.stack.addArrangedSubview(resetButton)
 
