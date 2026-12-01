@@ -48,3 +48,31 @@ jobs:
 
       - name: Compile Keychain store with warnings as errors
         run: swiftc -warnings-as-errors -emit-module -module-name NovaGramKeychainStore submodules/TelegramUI/Sources/NovaGram/NovaGramKeychainStore.swift -o /tmp/NovaGramKeychainStore.swiftmodule
+
+  validate-ios-ui-sources:
+    name: Compile NovaGram UIKit screens for iOS Simulator
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Compile UIKit prototype against iOS Simulator SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_PATH="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          xcrun --sdk iphonesimulator swiftc \
+            -sdk "$SDK_PATH" \
+            -target arm64-apple-ios17.0-simulator \
+            -warnings-as-errors \
+            -emit-module \
+            -module-name NovaGramUIKitPrototype \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramMessageRiskAnalyzer.swift \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTQueryBuilder.swift \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTEvidence.swift \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramKeychainStore.swift \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTViewController.swift \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramSecurityCenterViewController.swift \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramPrivacyViewController.swift \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramDashboardViewController.swift \
+            -o /tmp/NovaGramUIKitPrototype.swiftmodule
