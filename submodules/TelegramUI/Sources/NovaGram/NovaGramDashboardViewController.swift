@@ -155,7 +155,7 @@ public final class NovaGramDashboardViewController: UIViewController {
         if opensSecurityCenter || opensPrivacy || opensOSINT {
             card.isUserInteractionEnabled = true
             card.accessibilityTraits = .button
-            card.accessibilityLabel = "Центр безопасности. Проверка подозрительных сообщений и ссылок"
+            card.accessibilityLabel = title + ". " + detail
             let action: Selector
             if opensSecurityCenter {
                 action = #selector(self.openSecurityCenter)
