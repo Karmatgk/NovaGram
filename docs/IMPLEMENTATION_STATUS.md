@@ -26,7 +26,7 @@ This is a local static check, not a reported GitHub Actions run.
 - No Xcode project generation or iOS simulator/device build has been executed.
 - No NovaGram Telegram API credentials or Apple Team ID have been supplied.
 - No signing profiles, push notification entitlement or App Store configuration have been created.
-- No application UI or feature implementation has been changed.
+- A NovaGram dashboard prototype is present and wired into the Telegram root tab list; runtime rendering and tab behavior are not yet verified.
 - Full upstream/submodule license and vulnerability review remains outstanding.
 
 ## Next technical gate
@@ -49,3 +49,12 @@ Confirm the upstream license obligations and the exact supported macOS/Xcode run
 - The analyzer is a reusable code foundation, not yet connected to Telegram message retrieval or a visible UI.
 - Do not analyze chats automatically. The future UI must let the user explicitly select a chat/message and explain what data is processed.
 - The full iOS/Bazel app build is still not verified. The Linux smoke test does not replace the required macOS/Xcode simulator build.
+
+## UI integration update
+
+- Added `NovaGramDashboardViewController.swift` with a native dashboard for the planned modules.
+- Added `NovaGramTabController.swift`, a Display `ViewController` adapter that embeds the UIKit dashboard.
+- Registered the NovaGram tab in `TelegramRootController.addRootControllers` and retained it in `updateRootControllers`.
+- Updated `docs/NOVAGRAM_UI.md` with the integration boundary and remaining limitations.
+
+This is source-level integration only. No macOS/Xcode build or simulator/device run has been performed for this change. The dashboard cards are still placeholders; the local message analyzer is not yet connected to the screen.
