@@ -58,3 +58,13 @@ Confirm the upstream license obligations and the exact supported macOS/Xcode run
 - Updated `docs/NOVAGRAM_UI.md` with the integration boundary and remaining limitations.
 
 This is source-level integration only. No macOS/Xcode build or simulator/device run has been performed for this change. The dashboard cards are still placeholders; the local message analyzer is not yet connected to the screen.
+
+## Security Center integration update
+
+- Added `NovaGramSecurityCenterViewController.swift`.
+- Connected the dashboard's Security Center card to the new screen.
+- The user explicitly pastes text and starts analysis; the screen invokes the local `NovaGramMessageRiskAnalyzer` and displays rule IDs' human-readable titles, severity, explanations and matched indicators.
+- The screen does not read Telegram chats or send content to a server. It performs no automatic moderation, reporting or deletion.
+- Updated `docs/NOVAGRAM_UI.md` with scope and limitations.
+
+The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's existing validation workflow only covers the configuration validator and Foundation analyzer smoke tests; it does not compile the UIKit dashboard or root navigation changes.
