@@ -144,7 +144,7 @@ public final class NovaGramSecurityCenterViewController: UIViewController, UITex
             badge.text = "ВВОД"
             badge.textColor = .secondaryLabel
         }
-        badge.font = .preferredFont(forTextStyle: .caption1).bold()
+        badge.font = .systemFont(ofSize: UIFont.preferredFont(forTextStyle: .caption1).pointSize, weight: .bold)
         badge.numberOfLines = 1
 
         let content = UIStackView(arrangedSubviews: [badge, titleLabel, detailLabel])
