@@ -18,9 +18,10 @@ public final class NovaGramTabController: ViewController {
     }
 
     public override func loadDisplayNode() {
-        self.displayNode = ASDisplayNode(viewBlock: { [weak self] in
-            guard let self else { return UIView() }
-            return self.dashboardController.view
+        self.displayNode = ASDisplayNode(viewBlock: {
+            let view = UIView()
+            view.backgroundColor = .systemBackground
+            return view
         })
         self.displayNodeDidLoad()
     }
@@ -28,6 +29,15 @@ public final class NovaGramTabController: ViewController {
     public override func viewDidLoad() {
         super.viewDidLoad()
         self.addChild(self.dashboardController)
+        let dashboardView = self.dashboardController.view!
+        dashboardView.translatesAutoresizingMaskIntoConstraints = false
+        self.view.addSubview(dashboardView)
+        NSLayoutConstraint.activate([
+            dashboardView.topAnchor.constraint(equalTo: self.view.topAnchor),
+            dashboardView.leadingAnchor.constraint(equalTo: self.view.leadingAnchor),
+            dashboardView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
+            dashboardView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor)
+        ])
         self.dashboardController.didMove(toParent: self)
     }
 }
