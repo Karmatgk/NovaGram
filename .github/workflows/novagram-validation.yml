@@ -29,7 +29,7 @@ jobs:
           swift-version: "6.2.1"
 
       - name: Compile analyzer with warnings as errors
-        run: swiftc -warnings-as-errors submodules/TelegramUI/Sources/NovaGram/NovaGramMessageRiskAnalyzer.swift submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTQueryBuilder.swift submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTEvidence.swift ci/NovaGramAnalyzerSmokeTests.swift -o /tmp/novagram-analyzer-tests
+        run: swiftc -warnings-as-errors submodules/TelegramUI/Sources/NovaGram/NovaGramMessageRiskAnalyzer.swift submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTQueryBuilder.swift submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTEvidence.swift submodules/TelegramUI/Sources/NovaGram/NovaGramCommunityAuditParser.swift ci/NovaGramAnalyzerSmokeTests.swift -o /tmp/novagram-analyzer-tests
 
       - name: Run analyzer smoke tests
         run: /tmp/novagram-analyzer-tests
@@ -75,5 +75,6 @@ jobs:
             submodules/TelegramUI/Sources/NovaGram/NovaGramSecurityCenterViewController.swift \
             submodules/TelegramUI/Sources/NovaGram/NovaGramPrivacyViewController.swift \
             submodules/TelegramUI/Sources/NovaGram/NovaGramDashboardViewController.swift \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramCommunityAuditParser.swift \
             submodules/TelegramUI/Sources/NovaGram/NovaGramCommunityAuditViewController.swift \
             -o /tmp/NovaGramUIKitPrototype.swiftmodule
