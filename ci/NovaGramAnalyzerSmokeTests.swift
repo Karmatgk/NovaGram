@@ -98,6 +98,15 @@ struct NovaGramAnalyzerSmokeTests {
             preconditionFailure("Unexpected evidence URL error: \\(error)")
         }
 
+        do {
+            _ = try NovaGramOSINTEvidence(title: "Credential URL", sourceURL: URL(string: "https://user:password@example.test/private")!)
+            preconditionFailure("Embedded URL credentials must be rejected")
+        } catch NovaGramOSINTEvidence.ValidationError.invalidSourceURL {
+            // Expected validation result.
+        } catch {
+            preconditionFailure("Unexpected credential URL error: \\(error)")
+        }
+
         print("NovaGram analyzer and OSINT query smoke tests: PASS")
     }
 }
