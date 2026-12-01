@@ -76,7 +76,8 @@ public final class NovaGramDashboardViewController: UIViewController {
             symbol: "shield.lefthalf.filled",
             title: "Центр безопасности",
             detail: "Проверка подозрительных сообщений и ссылок",
-            status: "Прототип"
+            status: "Готово",
+            opensSecurityCenter: true
         ))
         self.contentStack.addArrangedSubview(self.makeFeatureCard(
             symbol: "person.3",
@@ -103,6 +104,13 @@ public final class NovaGramDashboardViewController: UIViewController {
         self.contentStack.addArrangedSubview(footer)
     }
 
+    @objc private func openSecurityCenter() {
+        let securityController = NovaGramSecurityCenterViewController()
+        let navigationController = UINavigationController(rootViewController: securityController)
+        navigationController.modalPresentationStyle = .pageSheet
+        self.present(navigationController, animated: true)
+    }
+
     private func sectionLabel(_ text: String) -> UILabel {
         let label = self.makeLabel(text, size: 20, weight: .bold)
         return label
@@ -126,8 +134,14 @@ public final class NovaGramDashboardViewController: UIViewController {
         return view
     }
 
-    private func makeFeatureCard(symbol: String, title: String, detail: String, status: String) -> UIView {
+    private func makeFeatureCard(symbol: String, title: String, detail: String, status: String, opensSecurityCenter: Bool = false) -> UIView {
         let card = self.makeCard()
+        if opensSecurityCenter {
+            card.isUserInteractionEnabled = true
+            card.accessibilityTraits = .button
+            card.accessibilityLabel = "Центр безопасности. Проверка подозрительных сообщений и ссылок"
+            card.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(self.openSecurityCenter)))
+        }
         let image = UIImageView(image: UIImage(systemName: symbol))
         image.tintColor = .systemBlue
         image.contentMode = .scaleAspectFit
