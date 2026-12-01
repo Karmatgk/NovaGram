@@ -42,7 +42,7 @@ public final class NovaGramSecurityCenterViewController: UIViewController, UITex
         self.messageInput.font = .preferredFont(forTextStyle: .body)
         self.messageInput.backgroundColor = .secondarySystemGroupedBackground
         self.messageInput.layer.cornerRadius = 12
-        self.messageInput.layer.borderWidth = 1 / UIScreen.main.scale
+        self.messageInput.layer.borderWidth = 1 / max(self.traitCollection.displayScale, 1)
         self.messageInput.layer.borderColor = UIColor.separator.cgColor
         self.messageInput.textContainerInset = UIEdgeInsets(top: 12, left: 10, bottom: 12, right: 10)
         self.messageInput.accessibilityLabel = "Текст для проверки"
@@ -54,7 +54,7 @@ public final class NovaGramSecurityCenterViewController: UIViewController, UITex
         self.analyzeButton.backgroundColor = .systemBlue
         self.analyzeButton.tintColor = .white
         self.analyzeButton.layer.cornerRadius = 12
-        self.analyzeButton.contentEdgeInsets = UIEdgeInsets(top: 13, left: 18, bottom: 13, right: 18)
+        self.analyzeButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 48).isActive = true
         self.analyzeButton.addTarget(self, action: #selector(self.analyzePressed), for: .touchUpInside)
 
         self.privacyNote.text = "Приватность: текст анализируется на устройстве. Он не отправляется на сервер и не извлекается из чатов автоматически."
@@ -119,7 +119,7 @@ public final class NovaGramSecurityCenterViewController: UIViewController, UITex
         let card = UIView()
         card.backgroundColor = .secondarySystemGroupedBackground
         card.layer.cornerRadius = 12
-        card.layer.borderWidth = 1 / UIScreen.main.scale
+        card.layer.borderWidth = 1 / max(self.traitCollection.displayScale, 1)
         card.layer.borderColor = UIColor.separator.withAlphaComponent(0.35).cgColor
 
         let titleLabel = UILabel()
