@@ -132,7 +132,7 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         button.backgroundColor = color
         button.tintColor = .white
         button.layer.cornerRadius = 12
-        button.contentEdgeInsets = UIEdgeInsets(top: 13, left: 18, bottom: 13, right: 18)
+        button.heightAnchor.constraint(greaterThanOrEqualToConstant: 48).isActive = true
         button.addTarget(self, action: selector, for: .touchUpInside)
         return button
     }
