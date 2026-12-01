@@ -99,6 +99,7 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
             self.resultsStack.removeArrangedSubview($0)
             $0.removeFromSuperview()
         }
+        self.searchRequests.removeAll()
 
         do {
             let requests = try NovaGramOSINTQueryBuilder.requests(for: self.usernameField.text ?? "")
@@ -148,21 +149,6 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         label.textColor = .systemOrange
         label.numberOfLines = 0
         self.resultsStack.addArrangedSubview(label)
-    }
-
-    private func openSearch(query: String, provider: String) {
-        var components: URLComponents?
-        switch provider {
-        case "Google":
-            components = URLComponents(string: "https://www.google.com/search")
-        case "Bing":
-            components = URLComponents(string: "https://www.bing.com/search")
-        default:
-            components = URLComponents(string: "https://duckduckgo.com/")
-        }
-        components?.queryItems = [URLQueryItem(name: "q", value: query)]
-        guard let url = components?.url else { return }
-        UIApplication.shared.open(url, options: [:])
     }
 
     public func textFieldShouldReturn(_ textField: UITextField) -> Bool {
