@@ -107,6 +107,15 @@ struct NovaGramAnalyzerSmokeTests {
             preconditionFailure("Unexpected credential URL error: \\(error)")
         }
 
+        let parsedPosts = NovaGramCommunityAuditParser.posts(
+            from: "First line\\ncontinued text\\n\\nSecond post\\n\\n\\nThird post"
+        )
+        precondition(parsedPosts.count == 3, "Blank lines must delimit community posts")
+        precondition(parsedPosts[0] == "First line\\ncontinued text", "Line breaks inside one post must be preserved")
+        precondition(parsedPosts[1] == "Second post")
+        precondition(parsedPosts[2] == "Third post")
+        precondition(NovaGramCommunityAuditParser.posts(from: " \\n\\n  ").isEmpty, "Empty input must produce no posts")
+
         print("NovaGram analyzer and OSINT query smoke tests: PASS")
     }
 }
