@@ -107,8 +107,8 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         }
 
         let queries = [
-            "\"\\\(username)\"",
-            "\"@\\\(username)\""
+            "\"\(username)\"",
+            "\"@\(username)\""
         ]
         for (index, query) in queries.enumerated() {
             self.addSearchRow(
@@ -117,8 +117,8 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
                 provider: "DuckDuckGo"
             )
         }
-        self.addSearchRow(title: "Google", query: "\"\\\(username)\"", provider: "Google")
-        self.addSearchRow(title: "Bing", query: "\"\\\(username)\"", provider: "Bing")
+        self.addSearchRow(title: "Google", query: "\"\(username)\"", provider: "Google")
+        self.addSearchRow(title: "Bing", query: "\"\(username)\"", provider: "Bing")
     }
 
     private static func isValidUsername(_ value: String) -> Bool {
