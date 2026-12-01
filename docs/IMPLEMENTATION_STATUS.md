@@ -92,3 +92,13 @@ The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's ex
 - Added a confirmation flow to delete only NovaGram's dedicated Keychain service entries; it does not touch Telegram data or other Keychain services.
 - Retention settings and persistent analysis history remain unimplemented and are labelled accordingly.
 - Updated `docs/NOVAGRAM_UI.md`.
+
+
+## NovaOSINT MVP update
+
+- Added `NovaGramOSINTQueryBuilder.swift` to validate a public username and build HTTPS exact-match and @mention searches for DuckDuckGo, Google and Bing.
+- Added `NovaGramOSINTViewController.swift` and connected the NovaOSINT dashboard card.
+- Search is user-triggered. Search providers render their own results; NovaGram does not scrape pages, access private accounts, use leaked databases or infer identity from username matches.
+- Added query-builder smoke tests to `ci/NovaGramAnalyzerSmokeTests.swift` and included the source in the CI compile command.
+- Search-result aggregation, source/time provenance records, confidence scoring and history are not implemented yet.
+- UIKit source still requires a full Xcode/iOS build and simulator/device verification.
