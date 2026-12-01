@@ -292,7 +292,9 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
     private func styleCard(_ view: UIView) {
         view.backgroundColor = .secondarySystemGroupedBackground
         view.layer.cornerRadius = 12
-        view.isLayoutMarginsRelativeArrangement = true
+        if let stack = view as? UIStackView {
+            stack.isLayoutMarginsRelativeArrangement = true
+        }
         view.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14)
     }
 
