@@ -1,12 +1,18 @@
 import UIKit
 
-/// User-initiated public-web username search. Search results stay in the search
-/// provider; NovaGram does not scrape pages or infer a person's identity.
+/// User-initiated public-web username search and session-only evidence notes.
+/// NovaGram does not scrape provider pages or infer a person's identity.
 public final class NovaGramOSINTViewController: UIViewController, UITextFieldDelegate {
     private let usernameField = UITextField()
     private let resultsStack = UIStackView()
+    private let evidenceStack = UIStackView()
     private let scrollView = UIScrollView()
+    private let evidenceTitleField = UITextField()
+    private let evidenceURLField = UITextField()
+    private let evidenceNoteField = UITextField()
+    private let confidenceControl = UISegmentedControl(items: ["Низкая", "Средняя", "Высокая"])
     private var searchRequests: [ObjectIdentifier: NovaGramOSINTSearchRequest] = [:]
+    private var evidenceRecords: [NovaGramOSINTEvidence] = []
 
     public override func viewDidLoad() {
         super.viewDidLoad()
@@ -54,14 +60,7 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         self.usernameField.accessibilityLabel = "Публичный username для поиска"
         self.usernameField.delegate = self
 
-        let searchButton = UIButton(type: .system)
-        searchButton.setTitle("Сформировать поиск", for: .normal)
-        searchButton.titleLabel?.font = .preferredFont(forTextStyle: .headline)
-        searchButton.backgroundColor = .systemBlue
-        searchButton.tintColor = .white
-        searchButton.layer.cornerRadius = 12
-        searchButton.contentEdgeInsets = UIEdgeInsets(top: 13, left: 18, bottom: 13, right: 18)
-        searchButton.addTarget(self, action: #selector(self.searchPressed), for: .touchUpInside)
+        let searchButton = self.makeButton(title: "Сформировать поиск", color: .systemBlue, selector: #selector(self.searchPressed))
 
         let privacy = UILabel()
         privacy.text = "Поиск выполняется только по публичному вебу. Совпадение имени пользователя само по себе не подтверждает, что найденные страницы принадлежат одному человеку."
@@ -71,6 +70,8 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
 
         self.resultsStack.axis = .vertical
         self.resultsStack.spacing = 10
+        self.evidenceStack.axis = .vertical
+        self.evidenceStack.spacing = 10
 
         content.addArrangedSubview(heading)
         content.addArrangedSubview(explanation)
@@ -78,6 +79,17 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         content.addArrangedSubview(searchButton)
         content.addArrangedSubview(privacy)
         content.addArrangedSubview(self.resultsStack)
+        content.addArrangedSubview(self.makeSectionHeading("Зафиксировать публичный источник"))
+        content.addArrangedSubview(self.makeInfoLabel("Добавляй только открытые страницы, которые проверил самостоятельно. Записи хранятся в памяти до закрытия этого экрана и не синхронизируются."))
+        
+        self.configureEvidenceFields()
+        content.addArrangedSubview(self.evidenceTitleField)
+        content.addArrangedSubview(self.evidenceURLField)
+        content.addArrangedSubview(self.evidenceNoteField)
+        content.addArrangedSubview(self.confidenceControl)
+        content.addArrangedSubview(self.makeButton(title: "Сохранить находку в сессии", color: .systemGreen, selector: #selector(self.addEvidencePressed)))
+        content.addArrangedSubview(self.makeSectionHeading("Зафиксированные источники"))
+        content.addArrangedSubview(self.evidenceStack)
 
         self.view.addSubview(self.scrollView)
         self.scrollView.addSubview(content)
@@ -91,6 +103,55 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
             content.trailingAnchor.constraint(equalTo: self.scrollView.frameLayoutGuide.trailingAnchor, constant: -20),
             content.bottomAnchor.constraint(equalTo: self.scrollView.contentLayoutGuide.bottomAnchor, constant: -24)
         ])
+    }
+
+    private func configureEvidenceFields() {
+        self.evidenceTitleField.borderStyle = .roundedRect
+        self.evidenceTitleField.placeholder = "Название или описание результата"
+        self.evidenceTitleField.accessibilityLabel = "Название источника"
+
+        self.evidenceURLField.borderStyle = .roundedRect
+        self.evidenceURLField.placeholder = "https://example.org/public-page"
+        self.evidenceURLField.keyboardType = .URL
+        self.evidenceURLField.autocapitalizationType = .none
+        self.evidenceURLField.autocorrectionType = .no
+        self.evidenceURLField.accessibilityLabel = "Публичная ссылка на источник"
+
+        self.evidenceNoteField.borderStyle = .roundedRect
+        self.evidenceNoteField.placeholder = "Заметка: что именно подтверждает источник"
+        self.evidenceNoteField.accessibilityLabel = "Заметка аналитика"
+
+        self.confidenceControl.selectedSegmentIndex = 0
+        self.confidenceControl.accessibilityLabel = "Уровень уверенности"
+    }
+
+    private func makeButton(title: String, color: UIColor, selector: Selector) -> UIButton {
+        let button = UIButton(type: .system)
+        button.setTitle(title, for: .normal)
+        button.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        button.backgroundColor = color
+        button.tintColor = .white
+        button.layer.cornerRadius = 12
+        button.contentEdgeInsets = UIEdgeInsets(top: 13, left: 18, bottom: 13, right: 18)
+        button.addTarget(self, action: selector, for: .touchUpInside)
+        return button
+    }
+
+    private func makeSectionHeading(_ title: String) -> UILabel {
+        let label = UILabel()
+        label.text = title
+        label.font = .preferredFont(forTextStyle: .headline)
+        label.textColor = .label
+        return label
+    }
+
+    private func makeInfoLabel(_ text: String) -> UILabel {
+        let label = UILabel()
+        label.text = text
+        label.font = .preferredFont(forTextStyle: .footnote)
+        label.textColor = .secondaryLabel
+        label.numberOfLines = 0
+        return label
     }
 
     @objc private func searchPressed() {
@@ -130,16 +191,115 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
 
         row.addArrangedSubview(label)
         row.addArrangedSubview(button)
-        row.backgroundColor = .secondarySystemGroupedBackground
-        row.layer.cornerRadius = 12
-        row.isLayoutMarginsRelativeArrangement = true
-        row.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14)
+        self.styleCard(row)
         self.resultsStack.addArrangedSubview(row)
     }
 
     @objc private func openSearchButtonPressed(_ sender: UIButton) {
         guard let request = self.searchRequests[ObjectIdentifier(sender)] else { return }
         UIApplication.shared.open(request.url, options: [:])
+    }
+
+    @objc private func addEvidencePressed() {
+        self.view.endEditing(true)
+        guard let rawURL = self.evidenceURLField.text,
+              let url = URL(string: rawURL.trimmingCharacters(in: .whitespacesAndNewlines)) else {
+            self.showInputError("Введи корректную публичную ссылку.")
+            return
+        }
+
+        let confidence: NovaGramOSINTEvidence.Confidence
+        switch self.confidenceControl.selectedSegmentIndex {
+        case 1: confidence = .medium
+        case 2: confidence = .high
+        default: confidence = .low
+        }
+
+        do {
+            let evidence = try NovaGramOSINTEvidence(
+                title: self.evidenceTitleField.text ?? "",
+                sourceURL: url,
+                confidence: confidence,
+                note: self.evidenceNoteField.text ?? ""
+            )
+            self.evidenceRecords.append(evidence)
+            self.renderEvidence()
+            self.evidenceTitleField.text = ""
+            self.evidenceURLField.text = ""
+            self.evidenceNoteField.text = ""
+            self.confidenceControl.selectedSegmentIndex = 0
+        } catch NovaGramOSINTEvidence.ValidationError.emptyTitle {
+            self.showInputError("Добавь название или краткое описание находки.")
+        } catch {
+            self.showInputError("Разрешены только публичные HTTP/HTTPS-ссылки без логина и пароля в URL.")
+        }
+    }
+
+    private func renderEvidence() {
+        self.evidenceStack.arrangedSubviews.forEach {
+            self.evidenceStack.removeArrangedSubview($0)
+            $0.removeFromSuperview()
+        }
+
+        guard !self.evidenceRecords.isEmpty else {
+            self.evidenceStack.addArrangedSubview(self.makeInfoLabel("Пока нет сохранённых находок."))
+            return
+        }
+
+        for (index, evidence) in self.evidenceRecords.enumerated() {
+            let card = UIStackView()
+            card.axis = .vertical
+            card.spacing = 6
+
+            let title = UILabel()
+            title.text = evidence.title
+            title.font = .preferredFont(forTextStyle: .headline)
+            title.textColor = .label
+            title.numberOfLines = 0
+
+            let confidenceText: String
+            switch evidence.confidence {
+            case .low: confidenceText = "Низкая"
+            case .medium: confidenceText = "Средняя"
+            case .high: confidenceText = "Высокая"
+            }
+            let metadata = self.makeInfoLabel("Уверенность: \(confidenceText) • Проверено: \(DateFormatter.localizedString(from: evidence.checkedAt, dateStyle: .medium, timeStyle: .short))")
+
+            let link = UIButton(type: .system)
+            link.contentHorizontalAlignment = .leading
+            link.setTitle(evidence.sourceURL.absoluteString, for: .normal)
+            link.titleLabel?.numberOfLines = 2
+            link.titleLabel?.lineBreakMode = .byTruncatingMiddle
+            link.tag = index
+            link.addTarget(self, action: #selector(self.openEvidenceLink(_:)), for: .touchUpInside)
+
+            card.addArrangedSubview(title)
+            card.addArrangedSubview(metadata)
+            card.addArrangedSubview(link)
+            if !evidence.note.isEmpty {
+                card.addArrangedSubview(self.makeInfoLabel(evidence.note))
+            }
+            self.styleCard(card)
+            self.evidenceStack.addArrangedSubview(card)
+        }
+    }
+
+    @objc private func openEvidenceLink(_ sender: UIButton) {
+        guard self.evidenceRecords.indices.contains(sender.tag) else { return }
+        UIApplication.shared.open(self.evidenceRecords[sender.tag].sourceURL, options: [:])
+    }
+
+    private func styleCard(_ view: UIView) {
+        view.backgroundColor = .secondarySystemGroupedBackground
+        view.layer.cornerRadius = 12
+        view.isLayoutMarginsRelativeArrangement = true
+        view.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14)
+    }
+
+    private func showInputError(_ message: String) {
+        let alert = UIAlertController(title: "Не удалось сохранить", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "ОК", style: .default))
+        self.present(alert, animated: true)
     }
 
     private func addNotice(_ title: String, detail: String) {
