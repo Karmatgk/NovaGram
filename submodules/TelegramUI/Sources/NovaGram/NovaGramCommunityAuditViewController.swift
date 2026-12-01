@@ -101,24 +101,7 @@ public final class NovaGramCommunityAuditViewController: UIViewController, UITex
             self.resultsStack.removeArrangedSubview($0)
             $0.removeFromSuperview()
         }
-        let posts = (self.messagesInput.text ?? "")
-            .components(separatedBy: CharacterSet.newlines.union(.init(charactersIn: "\r")))
-            .reduce(into: [String]()) { chunks, line in
-                if line.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    if !chunks.isEmpty && !chunks[chunks.count - 1].isEmpty {
-                        chunks.append("")
-                    }
-                } else if chunks.isEmpty {
-                    chunks.append(line)
-                } else {
-                    if chunks[chunks.count - 1].isEmpty {
-                        chunks.append(line)
-                    } else {
-                        chunks[chunks.count - 1] += "\n" + line
-                    }
-                }
-            }
-            .filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        let posts = NovaGramCommunityAuditParser.posts(from: self.messagesInput.text ?? "")
 
         guard !posts.isEmpty else {
             self.summaryLabel.text = "Добавь хотя бы один пост или сообщение."
