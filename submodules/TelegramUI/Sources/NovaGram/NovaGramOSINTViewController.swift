@@ -6,6 +6,7 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
     private let usernameField = UITextField()
     private let resultsStack = UIStackView()
     private let scrollView = UIScrollView()
+    private var searchRequests: [ObjectIdentifier: NovaGramOSINTSearchRequest] = [:]
 
     public override func viewDidLoad() {
         super.viewDidLoad()
@@ -99,55 +100,32 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
             $0.removeFromSuperview()
         }
 
-        let raw = (self.usernameField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        let username = raw.hasPrefix("@") ? String(raw.dropFirst()) : raw
-        guard Self.isValidUsername(username) else {
+        do {
+            let requests = try NovaGramOSINTQueryBuilder.requests(for: self.usernameField.text ?? "")
+            for request in requests {
+                self.addSearchRow(request: request)
+            }
+        } catch {
             self.addNotice("Проверь username", detail: "Допускаются 1–64 символа: латинские буквы, цифры и подчёркивание. Введи имя без пробелов.")
-            return
-        }
-
-        let queries = [
-            "\"\(username)\"",
-            "\"@\(username)\""
-        ]
-        for (index, query) in queries.enumerated() {
-            self.addSearchRow(
-                title: index == 0 ? "Точное совпадение" : "Упоминание с @",
-                query: query,
-                provider: "DuckDuckGo"
-            )
-        }
-        self.addSearchRow(title: "Google", query: "\"\(username)\"", provider: "Google")
-        self.addSearchRow(title: "Bing", query: "\"\(username)\"", provider: "Bing")
-    }
-
-    private static func isValidUsername(_ value: String) -> Bool {
-        guard !value.isEmpty, value.count <= 64 else { return false }
-        return value.unicodeScalars.allSatisfy {
-            (65...90).contains(Int($0.value)) ||
-            (97...122).contains(Int($0.value)) ||
-            (48...57).contains(Int($0.value)) ||
-            $0.value == 95
         }
     }
 
-    private func addSearchRow(title: String, query: String, provider: String) {
+    private func addSearchRow(request: NovaGramOSINTSearchRequest) {
         let row = UIStackView()
         row.axis = .vertical
         row.spacing = 5
         row.alignment = .fill
 
         let label = UILabel()
-        label.text = title + " • " + provider
+        label.text = request.title + " • " + request.provider.rawValue
         label.font = .preferredFont(forTextStyle: .headline)
         label.textColor = .label
 
         let button = UIButton(type: .system)
         button.contentHorizontalAlignment = .leading
         button.setTitle("Открыть поисковый запрос ↗", for: .normal)
-        button.addAction(UIAction { [weak self] _ in
-            self?.openSearch(query: query, provider: provider)
-        }, for: .touchUpInside)
+        self.searchRequests[ObjectIdentifier(button)] = request
+        button.addTarget(self, action: #selector(self.openSearchButtonPressed(_:)), for: .touchUpInside)
 
         row.addArrangedSubview(label)
         row.addArrangedSubview(button)
@@ -156,6 +134,11 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         row.isLayoutMarginsRelativeArrangement = true
         row.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14)
         self.resultsStack.addArrangedSubview(row)
+    }
+
+    @objc private func openSearchButtonPressed(_ sender: UIButton) {
+        guard let request = self.searchRequests[ObjectIdentifier(sender)] else { return }
+        UIApplication.shared.open(request.url, options: [:])
     }
 
     private func addNotice(_ title: String, detail: String) {
