@@ -84,7 +84,8 @@ public final class NovaGramDashboardViewController: UIViewController {
             symbol: "person.3",
             title: "Анализ групп и каналов",
             detail: "Проверка выбранных тобой источников",
-            status: "Скоро"
+            status: "Открыть",
+            opensCommunityAudit: true
         ))
         self.contentStack.addArrangedSubview(self.makeFeatureCard(
             symbol: "chart.bar",
@@ -109,6 +110,13 @@ public final class NovaGramDashboardViewController: UIViewController {
     @objc private func openSecurityCenter() {
         let securityController = NovaGramSecurityCenterViewController()
         let navigationController = UINavigationController(rootViewController: securityController)
+        navigationController.modalPresentationStyle = .pageSheet
+        self.present(navigationController, animated: true)
+    }
+
+    @objc private func openCommunityAudit() {
+        let auditController = NovaGramCommunityAuditViewController()
+        let navigationController = UINavigationController(rootViewController: auditController)
         navigationController.modalPresentationStyle = .pageSheet
         self.present(navigationController, animated: true)
     }
@@ -150,9 +158,9 @@ public final class NovaGramDashboardViewController: UIViewController {
         return view
     }
 
-    private func makeFeatureCard(symbol: String, title: String, detail: String, status: String, opensSecurityCenter: Bool = false, opensPrivacy: Bool = false, opensOSINT: Bool = false) -> UIView {
+    private func makeFeatureCard(symbol: String, title: String, detail: String, status: String, opensSecurityCenter: Bool = false, opensPrivacy: Bool = false, opensOSINT: Bool = false, opensCommunityAudit: Bool = false) -> UIView {
         let card = self.makeCard()
-        if opensSecurityCenter || opensPrivacy || opensOSINT {
+        if opensSecurityCenter || opensPrivacy || opensOSINT || opensCommunityAudit {
             card.isUserInteractionEnabled = true
             card.accessibilityTraits = .button
             card.accessibilityLabel = title + ". " + detail
@@ -161,8 +169,10 @@ public final class NovaGramDashboardViewController: UIViewController {
                 action = #selector(self.openSecurityCenter)
             } else if opensPrivacy {
                 action = #selector(self.openPrivacySettings)
-            } else {
+            } else if opensOSINT {
                 action = #selector(self.openOSINT)
+            } else {
+                action = #selector(self.openCommunityAudit)
             }
             card.addGestureRecognizer(UITapGestureRecognizer(target: self, action: action))
         }
