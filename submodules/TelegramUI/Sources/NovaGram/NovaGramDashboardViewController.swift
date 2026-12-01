@@ -3,7 +3,7 @@ import UIKit
 /// First NovaGram dashboard prototype.
 ///
 /// This screen is intentionally self-contained and does not read Telegram data.
-/// Security Center, NovaOSINT and Privacy are interactive; other feature cards remain informational placeholders.
+/// Security Center, NovaOSINT, manual community audit and Privacy are interactive; statistics remain a placeholder.
 /// No Telegram data is read unless a future module explicitly adds a user-controlled source.
 public final class NovaGramDashboardViewController: UIViewController {
     private let scrollView = UIScrollView()
