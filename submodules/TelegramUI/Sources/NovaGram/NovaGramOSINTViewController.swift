@@ -80,7 +80,7 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         content.addArrangedSubview(privacy)
         content.addArrangedSubview(self.resultsStack)
         content.addArrangedSubview(self.makeSectionHeading("Зафиксировать публичный источник"))
-        content.addArrangedSubview(self.makeInfoLabel("Добавляй только открытые страницы, которые проверил самостоятельно. Записи хранятся в памяти до закрытия этого экрана и не синхронизируются."))
+        content.addArrangedSubview(self.makeInfoLabel("Добавляй только открытые страницы, которые проверил самостоятельно. Уровень уверенности — твоя оценка, не автоматический скоринг. Записи хранятся в памяти до закрытия этого экрана и не синхронизируются."))
         
         self.configureEvidenceFields()
         content.addArrangedSubview(self.evidenceTitleField)
@@ -90,6 +90,7 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         content.addArrangedSubview(self.makeButton(title: "Сохранить находку в сессии", color: .systemGreen, selector: #selector(self.addEvidencePressed)))
         content.addArrangedSubview(self.makeSectionHeading("Зафиксированные источники"))
         content.addArrangedSubview(self.evidenceStack)
+        content.addArrangedSubview(self.makeButton(title: "Очистить находки этой сессии", color: .systemRed, selector: #selector(self.clearEvidencePressed)))
 
         self.view.addSubview(self.scrollView)
         self.scrollView.addSubview(content)
@@ -233,6 +234,21 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         } catch {
             self.showInputError("Разрешены только публичные HTTP/HTTPS-ссылки без логина и пароля в URL.")
         }
+    }
+
+    @objc private func clearEvidencePressed() {
+        guard !self.evidenceRecords.isEmpty else { return }
+        let alert = UIAlertController(
+            title: "Очистить находки?",
+            message: "Все записи этой сессии будут удалены из памяти экрана.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "Отмена", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Очистить", style: .destructive) { [weak self] _ in
+            self?.evidenceRecords.removeAll()
+            self?.renderEvidence()
+        })
+        self.present(alert, animated: true)
     }
 
     private func renderEvidence() {
