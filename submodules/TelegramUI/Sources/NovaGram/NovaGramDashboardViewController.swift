@@ -70,7 +70,8 @@ public final class NovaGramDashboardViewController: UIViewController {
             symbol: "magnifyingglass",
             title: "NovaOSINT",
             detail: "Поиск публичных упоминаний в открытом вебе",
-            status: "Скоро"
+            status: "Открыть",
+            opensOSINT: true
         ))
         self.contentStack.addArrangedSubview(self.makeFeatureCard(
             symbol: "shield.lefthalf.filled",
@@ -119,6 +120,13 @@ public final class NovaGramDashboardViewController: UIViewController {
         self.present(navigationController, animated: true)
     }
 
+    @objc private func openOSINT() {
+        let osintController = NovaGramOSINTViewController()
+        let navigationController = UINavigationController(rootViewController: osintController)
+        navigationController.modalPresentationStyle = .pageSheet
+        self.present(navigationController, animated: true)
+    }
+
     private func sectionLabel(_ text: String) -> UILabel {
         let label = self.makeLabel(text, size: 20, weight: .bold)
         return label
@@ -142,15 +150,20 @@ public final class NovaGramDashboardViewController: UIViewController {
         return view
     }
 
-    private func makeFeatureCard(symbol: String, title: String, detail: String, status: String, opensSecurityCenter: Bool = false, opensPrivacy: Bool = false) -> UIView {
+    private func makeFeatureCard(symbol: String, title: String, detail: String, status: String, opensSecurityCenter: Bool = false, opensPrivacy: Bool = false, opensOSINT: Bool = false) -> UIView {
         let card = self.makeCard()
-        if opensSecurityCenter || opensPrivacy {
+        if opensSecurityCenter || opensPrivacy || opensOSINT {
             card.isUserInteractionEnabled = true
             card.accessibilityTraits = .button
             card.accessibilityLabel = "Центр безопасности. Проверка подозрительных сообщений и ссылок"
-            let action = opensSecurityCenter
-                ? #selector(self.openSecurityCenter)
-                : #selector(self.openPrivacySettings)
+            let action: Selector
+            if opensSecurityCenter {
+                action = #selector(self.openSecurityCenter)
+            } else if opensPrivacy {
+                action = #selector(self.openPrivacySettings)
+            } else {
+                action = #selector(self.openOSINT)
+            }
             card.addGestureRecognizer(UITapGestureRecognizer(target: self, action: action))
         }
         let image = UIImageView(image: UIImage(systemName: symbol))
