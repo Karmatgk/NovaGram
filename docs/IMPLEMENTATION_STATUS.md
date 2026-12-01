@@ -111,10 +111,25 @@ The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's ex
 - Rejects blank titles, non-web schemes, missing hosts and embedded URL credentials.
 - Records are in-memory data structures only; there is no persistence, automatic page fetching, scraping or identity attribution.
 - Added positive and negative validation smoke tests and included the model in the Ubuntu Swift CI compile command.
-- Evidence capture UI, multi-source aggregation, provenance display and history remain future work.
+- Added a manual evidence capture form in NovaGramOSINTViewController: title, public URL, confidence and note. Records show their check time and open the source URL when tapped.
+- Evidence is session-only and disappears when the screen closes; persistent history, aggregation and sync remain unimplemented.
 
 ## Current CI / test readiness
 
 - The latest validation runs have been queued by GitHub Actions; no successful completion has been confirmed yet.
-- CI currently covers the Foundation analyzer, query builder and evidence model plus a separate macOS compile-only check for the Keychain store.
-- UIKit screens and the complete Telegram/Bazel iOS target are not covered by these checks. A signed iPhone test build is not available yet.
+- CI covers the Foundation analyzer, query builder and evidence model, a macOS compile-only check for the Keychain store, and a new iOS Simulator SDK compile step for the NovaGram UIKit screens.
+- The UIKit compile step is not a full Telegram/Bazel app build and does not launch a simulator. A signed iPhone test build is not available yet.
+
+
+## OSINT evidence capture UI
+
+- Extended `NovaGramOSINTViewController.swift` with a manual evidence form and an in-session list.
+- The analyst enters a title, a public HTTP(S) source URL, an optional note and a confidence level.
+- The model validates URL scheme/host and rejects embedded URL credentials; each record includes its capture timestamp.
+- Tapping a recorded source opens that URL. No automatic fetching or scraping is performed.
+- Records remain in memory only for the lifetime of the screen and are not written to disk or synchronized.
+
+## iOS source compile gate
+
+- Added a macOS GitHub Actions job that invokes the iOS Simulator SDK Swift compiler for the NovaGram UIKit screens and their Foundation/Keychain dependencies.
+- This is a stronger source-level check, but it does not build the complete Telegram app, generate an IPA, install on a device or validate runtime navigation.
