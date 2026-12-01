@@ -51,6 +51,23 @@ struct NovaGramAnalyzerSmokeTests {
         )
         precondition(benign.isEmpty, "Ordinary text must not produce findings")
 
-        print("NovaGram analyzer smoke tests: PASS")
+        let osintRequests = try! NovaGramOSINTQueryBuilder.requests(for: " @sample_user ")
+        precondition(osintRequests.count == 4, "OSINT should offer two exact DuckDuckGo variants plus Google and Bing")
+        precondition(osintRequests[0].query == "\"sample_user\"", "Exact username query must be quoted")
+        precondition(osintRequests[1].query == "\"@sample_user\"", "At-mention query must be quoted")
+        precondition(osintRequests[2].provider == .google)
+        precondition(osintRequests[3].provider == .bing)
+        precondition(osintRequests.allSatisfy { $0.url.scheme == "https" }, "OSINT search links must use HTTPS")
+
+        do {
+            _ = try NovaGramOSINTQueryBuilder.requests(for: "bad name")
+            preconditionFailure("Whitespace must be rejected in usernames")
+        } catch NovaGramOSINTQueryBuilder.BuildError.invalidUsername {
+            // Expected validation result.
+        } catch {
+            preconditionFailure("Unexpected OSINT validation error: \\(error)")
+        }
+
+        print("NovaGram analyzer and OSINT query smoke tests: PASS")
     }
 }
