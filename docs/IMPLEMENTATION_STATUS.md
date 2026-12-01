@@ -75,3 +75,11 @@ The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's ex
 - Added `docs/NOVAGRAM_DATA_PROTECTION.md` defining data classes, default non-retention, Keychain requirements, explicit consent boundaries, threat model and verification gates.
 - This is a design baseline only. No encrypted persistent storage or credential vault is implemented yet.
 - The Security Center continues to process pasted text in memory and does not persist it.
+
+
+## Keychain storage implementation
+
+- Added `NovaGramKeychainStore.swift` with Keychain generic-password storage, set/update, read and delete operations.
+- Uses a NovaGram service namespace, device-only accessibility by default, typed errors, and no plaintext fallback.
+- Added a macOS CI compile job for the Security-framework source. This does not yet verify runtime Keychain behavior or an iOS app build.
+- Production readiness remains blocked on runtime tests, device migration/backup checks, and Xcode simulator/device validation.
