@@ -95,9 +95,7 @@ public enum NovaGramMessageRiskAnalyzer {
             }
         }
 
-        for hostFinding in suspiciousURLFindings(in: message) {
-            findings.append(hostFinding)
-        }
+        findings.append(contentsOf: suspiciousURLFindings(in: message))
 
         return findings.sorted {
             if $0.severity != $1.severity {
@@ -161,8 +159,16 @@ public enum NovaGramMessageRiskAnalyzer {
     }
 
     private static func isIPAddress(_ host: String) -> Bool {
-        let pattern = #"^[0-9]{1,3}(\.[0-9]{1,3}){3}$"#
-        return host.range(of: pattern, options: .regularExpression) != nil
+        let octets = host.split(separator: ".", omittingEmptySubsequences: false)
+        guard octets.count == 4 else {
+            return false
+        }
+        return octets.allSatisfy { octet in
+            guard !octet.isEmpty, octet.allSatisfy(\.isNumber), let value = Int(octet) else {
+                return false
+            }
+            return (0...255).contains(value)
+        }
     }
 
     private static func isOfficialTelegramHost(_ host: String) -> Bool {
