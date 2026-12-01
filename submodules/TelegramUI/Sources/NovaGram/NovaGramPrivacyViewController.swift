@@ -54,7 +54,7 @@ public final class NovaGramPrivacyViewController: UIViewController {
         ))
         self.stack.addArrangedSubview(self.makeInfoCard(
             title: "OSINT и история поиска",
-            detail: "Поиск по публичному вебу и сохранение истории пока не реализованы."
+            detail: "Поиск по публичному вебу запускается вручную. Заметки об источниках хранятся только в памяти экрана до его закрытия; постоянная история не включена."
         ))
         self.stack.addArrangedSubview(self.makeInfoCard(
             title: "Секреты приложения",
