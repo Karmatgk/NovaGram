@@ -145,7 +145,7 @@ public final class NovaGramDashboardViewController: UIViewController {
         view.backgroundColor = .secondarySystemGroupedBackground
         view.layer.cornerRadius = 18
         view.layer.cornerCurve = .continuous
-        view.layer.borderWidth = 1 / UIScreen.main.scale
+        view.layer.borderWidth = 1 / max(self.traitCollection.displayScale, 1)
         view.layer.borderColor = UIColor.separator.withAlphaComponent(0.25).cgColor
         return view
     }
