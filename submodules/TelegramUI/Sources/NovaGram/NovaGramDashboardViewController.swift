@@ -95,7 +95,8 @@ public final class NovaGramDashboardViewController: UIViewController {
             symbol: "lock.shield",
             title: "Приватность и хранение",
             detail: "Локальные данные, разрешения и защита",
-            status: "В разработке"
+            status: "Открыть",
+            opensPrivacy: true
         ))
 
         let footer = self.makeLabel("NovaGram 2.0 • ранний прототип интерфейса", size: 12, weight: .regular)
@@ -107,6 +108,13 @@ public final class NovaGramDashboardViewController: UIViewController {
     @objc private func openSecurityCenter() {
         let securityController = NovaGramSecurityCenterViewController()
         let navigationController = UINavigationController(rootViewController: securityController)
+        navigationController.modalPresentationStyle = .pageSheet
+        self.present(navigationController, animated: true)
+    }
+
+    @objc private func openPrivacySettings() {
+        let privacyController = NovaGramPrivacyViewController()
+        let navigationController = UINavigationController(rootViewController: privacyController)
         navigationController.modalPresentationStyle = .pageSheet
         self.present(navigationController, animated: true)
     }
@@ -134,13 +142,16 @@ public final class NovaGramDashboardViewController: UIViewController {
         return view
     }
 
-    private func makeFeatureCard(symbol: String, title: String, detail: String, status: String, opensSecurityCenter: Bool = false) -> UIView {
+    private func makeFeatureCard(symbol: String, title: String, detail: String, status: String, opensSecurityCenter: Bool = false, opensPrivacy: Bool = false) -> UIView {
         let card = self.makeCard()
-        if opensSecurityCenter {
+        if opensSecurityCenter || opensPrivacy {
             card.isUserInteractionEnabled = true
             card.accessibilityTraits = .button
             card.accessibilityLabel = "Центр безопасности. Проверка подозрительных сообщений и ссылок"
-            card.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(self.openSecurityCenter)))
+            let action = opensSecurityCenter
+                ? #selector(self.openSecurityCenter)
+                : #selector(self.openPrivacySettings)
+            card.addGestureRecognizer(UITapGestureRecognizer(target: self, action: action))
         }
         let image = UIImageView(image: UIImage(systemName: symbol))
         image.tintColor = .systemBlue
