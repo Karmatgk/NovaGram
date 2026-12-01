@@ -13,7 +13,7 @@ public enum NovaGramOSINTProvider: String, CaseIterable {
         }
     }
 
-    fileprivate var displayName: String {
+    public var displayName: String {
         switch self {
         case .duckDuckGo: return "DuckDuckGo"
         case .google: return "Google"
