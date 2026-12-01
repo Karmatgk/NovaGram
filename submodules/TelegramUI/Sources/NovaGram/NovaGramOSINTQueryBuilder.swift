@@ -42,8 +42,8 @@ public enum NovaGramOSINTQueryBuilder {
             throw BuildError.invalidUsername
         }
 
-        let exact = "\"\\(username)\""
-        let atMention = "\"@\\(username)\""
+        let exact = "\"\(username)\""
+        let atMention = "\"@\(username)\""
         return [
             makeRequest(title: "Точное совпадение", provider: .duckDuckGo, query: exact),
             makeRequest(title: "Упоминание с @", provider: .duckDuckGo, query: atMention),
