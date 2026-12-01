@@ -79,6 +79,19 @@ public final class NovaGramKeychainStore {
         }
     }
 
+    /// Deletes every NovaGram secret stored under this service namespace.
+    /// This does not touch Telegram's own Keychain items or other app services.
+    public func deleteAll() throws {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service
+        ]
+        let status = SecItemDelete(query as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else {
+            throw StoreError.keychainFailure(status)
+        }
+    }
+
     private func baseQuery(forKey key: String) -> [String: Any] {
         return [
             kSecClass as String: kSecClassGenericPassword,
