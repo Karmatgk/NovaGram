@@ -23,7 +23,7 @@ This is a local static check, not a reported GitHub Actions run.
 
 ## Not yet completed
 
-- No Xcode project generation or iOS simulator/device build has been executed.
+- No Xcode project generation or iOS simulator/device build has been executed; a user-testable iPhone build is not available yet.
 - No NovaGram Telegram API credentials or Apple Team ID have been supplied.
 - No signing profiles, push notification entitlement or App Store configuration have been created.
 - A NovaGram dashboard prototype is present and wired into the Telegram root tab list; runtime rendering and tab behavior are not yet verified.
@@ -100,5 +100,6 @@ The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's ex
 - Added `NovaGramOSINTViewController.swift` and connected the NovaOSINT dashboard card.
 - Search is user-triggered. Search providers render their own results; NovaGram does not scrape pages, access private accounts, use leaked databases or infer identity from username matches.
 - Added query-builder smoke tests to `ci/NovaGramAnalyzerSmokeTests.swift` and included the source in the CI compile command.
+- Local Swift 6.2.1 `-warnings-as-errors` check of the Foundation query builder and its positive/negative test cases passed.
 - Search-result aggregation, source/time provenance records, confidence scoring and history are not implemented yet.
 - UIKit source still requires a full Xcode/iOS build and simulator/device verification.
