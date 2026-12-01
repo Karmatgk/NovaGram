@@ -9,6 +9,7 @@ Files:
 - `submodules/TelegramUI/Sources/NovaGram/NovaGramMessageRiskAnalyzer.swift`
 - `submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTViewController.swift`
 - `submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTQueryBuilder.swift`
+- `submodules/TelegramUI/Sources/NovaGram/NovaGramOSINTEvidence.swift`
 
 The Bazel `TelegramUI` target includes `Sources/**/*.swift`, so these sources are included by the existing source glob.
 
