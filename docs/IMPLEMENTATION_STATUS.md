@@ -133,3 +133,13 @@ The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's ex
 
 - Added a macOS GitHub Actions job that invokes the iOS Simulator SDK Swift compiler for the NovaGram UIKit screens and their Foundation/Keychain dependencies.
 - This is a stronger source-level check, but it does not build the complete Telegram app, generate an IPA, install on a device or validate runtime navigation.
+
+
+## Manual group and channel audit MVP
+
+- Added `NovaGramCommunityAuditParser.swift` to split pasted text into posts separated by blank lines while preserving line breaks within each post.
+- Added parser smoke tests for multiple posts, multiline posts, repeated blank lines and empty input; local Swift 6.2.1 compile and test passed.
+- Added `NovaGramCommunityAuditViewController.swift` with source type selection, optional source label, explicit paste-and-analyze action, per-post findings and summary counts.
+- Connected the dashboard's Groups and Channels card to the new screen.
+- The module reads no Telegram data and makes no network requests; it analyzes only text explicitly pasted by the user. It does not automate moderation or reporting.
+- Added parser and UIKit screen to their respective CI compile steps. GitHub Actions runs are still queued; no CI success has been confirmed.
