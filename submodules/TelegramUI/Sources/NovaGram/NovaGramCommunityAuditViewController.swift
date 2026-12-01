@@ -154,7 +154,7 @@ public final class NovaGramCommunityAuditViewController: UIViewController, UITex
         }
     }
 
-    private func addFindingCard(postNumber: Int, findings: [NovaGramRiskFinding]) {
+    private func addFindingCard(postNumber: Int, findings: [NovaGramMessageRiskFinding]) {
         let card = UIStackView()
         card.axis = .vertical
         card.spacing = 7
