@@ -117,7 +117,7 @@ public final class NovaGramOSINTViewController: UIViewController, UITextFieldDel
         row.alignment = .fill
 
         let label = UILabel()
-        label.text = request.title + " • " + request.provider.rawValue
+        label.text = request.title + " • " + request.provider.displayName
         label.font = .preferredFont(forTextStyle: .headline)
         label.textColor = .label
 
