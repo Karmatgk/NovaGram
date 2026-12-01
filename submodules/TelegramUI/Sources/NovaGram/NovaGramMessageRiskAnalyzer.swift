@@ -128,13 +128,13 @@ public enum NovaGramMessageRiskAnalyzer {
                 continue
             }
 
-            if host.contains("xn--") {
+            if let rawHost = rawURLHost(urlText), rawHost.contains("xn--") {
                 findings.append(NovaGramMessageRiskFinding(
                     ruleID: "url.punycode.host",
                     severity: .suspicious,
                     title: "Internationalized URL host",
                     explanation: "The link uses a punycode hostname. Inspect the exact domain carefully before opening it.",
-                    indicators: [host]
+                    indicators: [rawHost]
                 ))
             } else if isIPAddress(host) {
                 findings.append(NovaGramMessageRiskFinding(
@@ -156,6 +156,24 @@ public enum NovaGramMessageRiskAnalyzer {
         }
 
         return findings
+    }
+
+    /// URLComponents.host may decode IDNA labels to Unicode. Inspect the original authority
+    /// as well so a punycode hostname is not missed after normalization.
+    private static func rawURLHost(_ urlText: String) -> String? {
+        guard let authority = urlText.components(separatedBy: "://").dropFirst().first?
+            .components(separatedBy: CharacterSet(charactersIn: "/?#")).first else {
+            return nil
+        }
+        let withoutUserInfo = authority.split(separator: "@", omittingEmptySubsequences: false).last.map(String.init) ?? authority
+        let host: String
+        if withoutUserInfo.hasPrefix("["),
+           let closingBracket = withoutUserInfo.firstIndex(of: "]") {
+            host = String(withoutUserInfo[...closingBracket])
+        } else {
+            host = withoutUserInfo.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? withoutUserInfo
+        }
+        return host.lowercased()
     }
 
     private static func isIPAddress(_ host: String) -> Bool {
