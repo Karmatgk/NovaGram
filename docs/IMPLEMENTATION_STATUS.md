@@ -124,10 +124,10 @@ The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's ex
 ## OSINT evidence capture UI
 
 - Extended `NovaGramOSINTViewController.swift` with a manual evidence form and an in-session list.
-- The analyst enters a title, a public HTTP(S) source URL, an optional note and a confidence level.
+- The analyst enters a title, a public HTTP(S) source URL, an optional note and a manually selected confidence level (not an automated score).
 - The model validates URL scheme/host and rejects embedded URL credentials; each record includes its capture timestamp.
 - Tapping a recorded source opens that URL. No automatic fetching or scraping is performed.
-- Records remain in memory only for the lifetime of the screen and are not written to disk or synchronized.
+- Records remain in memory only for the lifetime of the screen, can be explicitly cleared, and are not written to disk or synchronized.
 
 ## iOS source compile gate
 
