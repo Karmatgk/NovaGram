@@ -73,13 +73,22 @@ The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's ex
 ## Data protection baseline
 
 - Added `docs/NOVAGRAM_DATA_PROTECTION.md` defining data classes, default non-retention, Keychain requirements, explicit consent boundaries, threat model and verification gates.
-- This is a design baseline only. No encrypted persistent storage or credential vault is implemented yet.
+- The design baseline is now partially implemented by `NovaGramKeychainStore.swift`; it is not yet a complete encrypted data vault.
 - The Security Center continues to process pasted text in memory and does not persist it.
 
 
 ## Keychain storage implementation
 
-- Added `NovaGramKeychainStore.swift` with Keychain generic-password storage, set/update, read and delete operations.
+- Added `NovaGramKeychainStore.swift` with Keychain generic-password storage, set/update, read, per-key delete and service-scoped delete-all operations.
 - Uses a NovaGram service namespace, device-only accessibility by default, typed errors, and no plaintext fallback.
 - Added a macOS CI compile job for the Security-framework source. This does not yet verify runtime Keychain behavior or an iOS app build.
 - Production readiness remains blocked on runtime tests, device migration/backup checks, and Xcode simulator/device validation.
+
+
+## Privacy interface update
+
+- Added `NovaGramPrivacyViewController.swift` and connected the dashboard privacy card.
+- The screen documents current handling of pasted text, chats/channels, OSINT history and app secrets.
+- Added a confirmation flow to delete only NovaGram's dedicated Keychain service entries; it does not touch Telegram data or other Keychain services.
+- Retention settings and persistent analysis history remain unimplemented and are labelled accordingly.
+- Updated `docs/NOVAGRAM_UI.md`.
