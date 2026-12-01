@@ -12,7 +12,12 @@ public final class NovaGramSecurityCenterViewController: UIViewController, UITex
         self.title = "Центр безопасности"
         self.view.backgroundColor = .systemGroupedBackground
         self.navigationItem.largeTitleDisplayMode = .never
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .close, target: self, action: #selector(self.closePressed))
         self.buildLayout()
+    }
+
+    @objc private func closePressed() {
+        self.dismiss(animated: true)
     }
 
     private func buildLayout() {
