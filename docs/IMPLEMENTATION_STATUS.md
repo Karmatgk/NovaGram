@@ -103,3 +103,18 @@ The UI source has not yet been compiled in an Xcode/macOS app build. GitHub's ex
 - Local Swift 6.2.1 `-warnings-as-errors` check of the Foundation query builder and its positive/negative test cases passed.
 - Search-result aggregation, source/time provenance records, confidence scoring and history are not implemented yet.
 - UIKit source still requires a full Xcode/iOS build and simulator/device verification.
+
+
+## NovaOSINT evidence model update
+
+- Added `NovaGramOSINTEvidence.swift`, a Foundation-only validated record for a public source title, HTTP(S) URL, checked-at timestamp, confidence level and analyst note.
+- Rejects blank titles, non-web schemes, missing hosts and embedded URL credentials.
+- Records are in-memory data structures only; there is no persistence, automatic page fetching, scraping or identity attribution.
+- Added positive and negative validation smoke tests and included the model in the Ubuntu Swift CI compile command.
+- Evidence capture UI, multi-source aggregation, provenance display and history remain future work.
+
+## Current CI / test readiness
+
+- The latest validation runs have been queued by GitHub Actions; no successful completion has been confirmed yet.
+- CI currently covers the Foundation analyzer, query builder and evidence model plus a separate macOS compile-only check for the Keychain store.
+- UIKit screens and the complete Telegram/Bazel iOS target are not covered by these checks. A signed iPhone test build is not available yet.
