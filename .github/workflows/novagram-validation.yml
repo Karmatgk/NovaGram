@@ -75,4 +75,5 @@ jobs:
             submodules/TelegramUI/Sources/NovaGram/NovaGramSecurityCenterViewController.swift \
             submodules/TelegramUI/Sources/NovaGram/NovaGramPrivacyViewController.swift \
             submodules/TelegramUI/Sources/NovaGram/NovaGramDashboardViewController.swift \
+            submodules/TelegramUI/Sources/NovaGram/NovaGramCommunityAuditViewController.swift \
             -o /tmp/NovaGramUIKitPrototype.swiftmodule
